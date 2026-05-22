@@ -1,0 +1,34 @@
+# Checkov Configuration for AWS CDK/CloudFormation Security Scanning
+# Update 'directory' paths to match your project structure
+
+# Directories to scan — customize these for your repo
+directory:
+  - cdk.out
+  - templates
+
+# File types to scan
+framework:
+  - cloudformation
+
+# Enable CIS AWS Foundations Benchmark checks
+check:
+  - CKV_AWS_*  # All AWS checks
+
+# Skip specific checks (add as needed after baseline)
+# skip-check:
+#   - CKV_AWS_1  # Example: skip specific check
+
+# Compact output for better readability
+compact: false
+
+# Soft fail mode — report issues but don't fail builds initially
+soft-fail: true
+
+# Download external modules/dependencies
+download-external-modules: true
+
+# Show passed checks for comprehensive reports
+quiet: false
+
+# Performance settings
+deep-analysis: true

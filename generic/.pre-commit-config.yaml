@@ -1,0 +1,28 @@
+# Pre-commit hooks — Generic template
+# Universal file quality and security checks for any repository
+# Install: pip install pre-commit && pre-commit install
+
+repos:
+  # General file quality checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        name: Remove trailing whitespace
+      - id: end-of-file-fixer
+        name: Ensure files end with newline
+      - id: check-yaml
+        name: Validate YAML syntax
+        exclude: '.pre-commit-config.yaml'
+      - id: check-json
+        name: Validate JSON syntax
+      - id: check-merge-conflict
+        name: Check for merge conflict markers
+      - id: mixed-line-ending
+        name: Enforce consistent line endings
+        args: ['--fix=lf']
+      - id: check-added-large-files
+        name: Prevent large files (>500KB)
+        args: ['--maxkb=500']
+      - id: detect-private-key
+        name: Detect private keys

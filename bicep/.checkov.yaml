@@ -1,0 +1,36 @@
+# Checkov Configuration for Azure Bicep/ARM Security Scanning
+# Update 'directory' paths to match your project structure
+
+# Directories to scan — customize these for your repo
+directory:
+  - bicep
+  - modules
+  - templates
+
+# File types to scan
+framework:
+  - bicep
+  - arm
+
+# Enable CIS Azure Foundations Benchmark checks
+check:
+  - CKV_AZURE_*  # All Azure checks
+
+# Skip specific checks (add as needed after baseline)
+# skip-check:
+#   - CKV_AZURE_1  # Example: skip specific check
+
+# Compact output for better readability
+compact: false
+
+# Soft fail mode — report issues but don't fail builds initially
+soft-fail: true
+
+# Download external modules/dependencies
+download-external-modules: true
+
+# Show passed checks for comprehensive reports
+quiet: false
+
+# Performance settings
+deep-analysis: true
